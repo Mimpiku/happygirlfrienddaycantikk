@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Typing Love Message</title>
+  <style>
+    body {
+      background-color: #fff0f5;
+      font-family: 'Courier New', Courier, monospace;
+      color: #e91e63;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    #message-box {
+      background-color: #fff;
+      border: 2px solid #e91e63;
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 600px;
+      font-size: 1.5em;
+      white-space: pre-wrap;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 10px;
+      background-color: #e91e63;
+      animation: blink 0.8s infinite;
+      margin-left: 3px;
+    }
+
+    @keyframes blink {
+      0%, 50%, 100% { opacity: 1; }
+      25%, 75% { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div id="message-box">
+    <span id="text"></span><span class="cursor"></span>
+  </div>
+
+  <script>
+    const message = `Hai Kamu 💖
+
+Selamat Hari Girlfriend yaa!
+Mas cuma mau bilang...
+
+Mas bersyukur banget kenal deket sama kamu 🥺
+Makasih udah selalu ada di setiap hari hari mas.
+Kamu itu rumah, kamu itu damai.
+  
+ Terima kasih sudah memberikan waktu setiap hari nya buat nemenin mas. 
+
+Terima kasih udah menyadarkan mas di kehidupan yang ini mas beruntung bisa kenal sama kamu.
+
+Semoga mas selalu bisa nemenin kamu,ngelindungin dan jagain kamu terus yaa. 
+
+mas sayang kamu, hari ini dan seterusnya. 💘`;
+
+    let i = 0;
+    function typeText() {
+      if (i < message.length) {
+        document.getElementById("text").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeText, 50);
+      }
+    }
+
+    window.onload = typeText;
+  </script>
+</body>
+</html>
